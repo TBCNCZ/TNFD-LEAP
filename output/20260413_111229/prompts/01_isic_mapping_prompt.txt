@@ -1,0 +1,365 @@
+You are a nature risk assessment specialist. Your task is to map industry sector labels to ISIC Rev.4 codes for an ENCORE biodiversity risk screening.
+
+The ISIC code is the sole lookup key for ENCORE ecosystem service dependency and pressure ratings across 38 dimensions. An incorrect code produces wrong nature-risk ratings for every entity in that sector throughout the entire assessment — accuracy is critical.
+
+Each entry you will receive represents a unique industry sector label from a portfolio. Multiple individual assets or entities may share the same sector label, so your coding decision here applies to all of them.
+
+Processing all 1 sector labels.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 1 — ENCORE ISIC REFERENCE LIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+These are ALL the ISIC codes covered by ENCORE. Your suggested_isic_code MUST
+come from this list. Format: code|description|level (Class = most granular)
+
+0111|Growing of cereals (except rice), leguminous crops and oil seeds|Class
+0112|Growing of rice|Class
+0113|Growing of vegetables and melons, roots and tubers|Class
+0114|Growing of sugar cane|Class
+0115|Growing of tobacco|Class
+0116|Growing of fibre crops|Class
+0119|Growing of other non-perennial crops|Class
+012|Growing of perennial crops|Group
+013|Plant propagation|Group
+0141|Raising of cattle and buffaloes|Class
+0142|Raising of horses and other equines|Class
+0143|Raising of camels and camelids|Class
+0144|Raising of sheep and goats|Class
+0145|Raising of swine/pigs|Class
+0146|Raising of poultry|Class
+0149|Raising of other animals|Class
+015|Mixed farming|Group
+0161|Support activities for crop production|Class
+0162|Support activities for animal production|Class
+0163|Post-harvest crop activities|Class
+0164|Seed processing for propagation|Class
+017|Hunting, trapping and related service activities|Group
+021|Silviculture and other forestry activities|Group
+022|Logging|Group
+023|Gathering of non-wood forest products|Group
+024|Support services to forestry|Group
+031|Fishing|Group
+032|Aquaculture|Group
+0351|Fossil fuels energy production|Class
+051|Mining of hard coal|Group
+052|Mining of lignite|Group
+061|Extraction of crude petroleum|Group
+062|Extraction of natural gas|Group
+071|Mining of iron ores|Group
+072|Mining of non-ferrous metal ores|Group
+081|Quarrying of stone, sand and clay|Group
+089|Mining and quarrying n.e.c.|Group
+091|Support activities for petroleum and natural gas extraction|Group
+099|Support activities for other mining and quarrying|Group
+1010|Processing and preserving of meat|Class
+1020|Processing and preserving of fish, crustaceans and molluscs|Class
+1030|Processing and preserving of fruit and vegetables|Class
+1040|Manufacture of vegetable and animal oils and fats|Class
+105|Manufacture of dairy products|Group
+106|Manufacture of grain mill products, starches and starch products|Group
+107|Manufacture of other food products|Group
+108|Manufacture of prepared animal feeds|Group
+1101|Distilling, rectifying and blending of spirits|Class
+1102|Manufacture of wines|Class
+1103|Manufacture of malt liquors and malt|Class
+1104|Manufacture of soft drinks; production of mineral waters and other bottled waters|Class
+120|Manufacture of tobacco products|Group
+131|Spinning, weaving and finishing of textiles|Group
+139|Manufacture of other textiles|Group
+141|Manufacture of wearing apparel, except fur apparel|Group
+142|Manufacture of articles of fur|Group
+143|Manufacture of knitted and crocheted apparel|Group
+151|Tanning and dressing of leather; manufacture of luggage, handbags, saddlery and harness; dressing and dyeing of fur|Group
+152|Manufacture of footwear|Group
+161|Sawmilling and planing of wood|Group
+162|Manufacture of products of wood, cork, straw and plaiting materials|Group
+170|Manufacture of paper and paper products|Group
+181|Printing and service activities related to printing|Group
+182|Reproduction of recorded media|Group
+191|Manufacture of coke oven products|Group
+192|Manufacture of refined petroleum products|Group
+2011|Manufacture of basic chemicals|Class
+2012|Manufacture of fertilizers and nitrogen compounds|Class
+2013|Manufacture of plastics and synthetic rubber in primary forms|Class
+202|Manufacture of other chemical products|Group
+203|Manufacture of man-made fibres|Group
+210|Manufacture of pharmaceuticals, medicinal chemical and botanical products|Group
+221|Manufacture of rubber products|Group
+222|Manufacture of plastics products|Group
+231|Manufacture of glass and glass products|Group
+239|Manufacture of non-metallic mineral products n.e.c.|Group
+241|Manufacture of basic iron and steel|Group
+242|Manufacture of basic precious and other non-ferrous metals|Group
+243|Casting of metals|Group
+251|Manufacture of structural metal products, tanks, reservoirs and steam generators|Group
+252|Manufacture of weapons and ammunition|Group
+259|Manufacture of other fabricated metal products; metalworking service activities|Group
+261|Manufacture of electronic components and boards|Group
+262|Manufacture of computers and peripheral equipment|Group
+263|Manufacture of communication equipment|Group
+264|Manufacture of consumer electronics|Group
+265|Manufacture of measuring, testing, navigating and control equipment; watches and clocks|Group
+266|Manufacture of irradiation, electromedical and electrotherapeutic equipment|Group
+267|Manufacture of optical instruments and photographic equipment|Group
+268|Manufacture of magnetic and optical media|Group
+271|Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus|Group
+272|Manufacture of batteries and accumulators|Group
+273|Manufacture of wiring and wiring devices|Group
+274|Manufacture of electric lighting equipment|Group
+275|Manufacture of domestic appliances|Group
+279|Manufacture of other electrical equipment|Group
+281|Manufacture of general-purpose machinery|Group
+282|Manufacture of special-purpose machinery|Group
+291|Manufacture of motor vehicles|Group
+292|Manufacture of bodies (coachwork) for motor vehicles; manufacture of trailers and semi-trailers|Group
+293|Manufacture of parts and accessories for motor vehicles|Group
+301|Building of ships and boats|Group
+302|Manufacture of railway locomotives and rolling stock|Group
+303|Manufacture of air and spacecraft and related machinery|Group
+304|Manufacture of military fighting vehicles|Group
+309|Manufacture of transport equipment n.e.c.|Group
+310|Manufacture of furniture|Group
+321|Manufacture of jewellery, bijouterie and related articles|Group
+322|Manufacture of musical instruments|Group
+323|Manufacture of sports goods|Group
+324|Manufacture of games and toys|Group
+325|Manufacture of medical and dental instruments and supplies|Group
+329|Other manufacturing n.e.c.|Group
+331|Repair of fabricated metal products, machinery and equipment|Group
+332|Installation of industrial machinery and equipment|Group
+352|Manufacture of gas; distribution of gaseous fuels through mains|Group
+353|Steam and air conditioning supply|Group
+360|Water collection, treatment and supply|Group
+370|Sewerage|Group
+381|Waste collection|Group
+382|Waste treatment and disposal|Group
+383|Materials recovery|Group
+390|Remediation activities and other waste management services|Group
+410|Construction of buildings|Group
+421|Construction of roads and railways|Group
+422|Construction of utility projects|Group
+429|Construction of other civil engineering projects|Group
+431|Demolition and site preparation|Group
+432|Electrical, plumbing and other construction installation activities|Group
+433|Building completion and finishing|Group
+439|Other specialized construction activities|Group
+451|Sale of motor vehicles|Group
+452|Maintenance and repair of motor vehicles|Group
+453|Sale of motor vehicle parts and accessories|Group
+454|Sale, maintenance and repair of motorcycles and related parts and accessories|Group
+461|Wholesale on a fee or contract basis|Group
+462|Wholesale of agricultural raw materials and live animals|Group
+463|Wholesale of food, beverages and tobacco|Group
+464|Wholesale of household goods|Group
+465|Wholesale of machinery, equipment and supplies|Group
+466|Other specialized wholesale|Group
+469|Non-specialized wholesale trade|Group
+471|Retail sale in non-specialized stores|Group
+472|Retail sale of food, beverages and tobacco in specialized stores|Group
+473|Retail sale of automotive fuel in specialized stores|Group
+474|Retail sale of information and communications equipment in specialized stores|Group
+475|Retail sale of other household equipment in specialized stores|Group
+476|Retail sale of cultural and recreation goods in specialized stores|Group
+477|Retail sale of other goods in specialized stores|Group
+478|Retail sale via stalls and markets|Group
+479|Retail trade not in stores, stalls or markets|Group
+491|Transport via railways|Group
+492|Other land transport|Group
+493|Transport via pipeline|Group
+501|Sea and coastal water transport|Group
+502|Inland water transport|Group
+511|Passenger air transport|Group
+512|Freight air transport|Group
+521|Warehousing and storage|Group
+5221|Service activities incidental to land transportation|Class
+5222|Service activities incidental to water transportation|Class
+5223|Service activities incidental to air transportation|Class
+5224|Cargo handling|Class
+5229|Other transportation support activities|Class
+531|Postal activities|Group
+532|Courier activities|Group
+551|Short term accommodation activities|Group
+552|Camping grounds, recreational vehicle parks and trailer parks|Group
+559|Other accommodation|Group
+561|Restaurants and mobile food service activities|Group
+562|Event catering and other food service activities|Group
+563|Beverage serving activities|Group
+581|Publishing of books, periodicals and other publishing activities|Group
+582|Software publishing|Group
+591|Motion picture, video and television programme activities|Group
+592|Sound recording and music publishing activities|Group
+601|Radio broadcasting|Group
+602|Television programming and broadcasting activities|Group
+611|Wired telecommunications activities|Group
+612|Wireless telecommunications activities|Group
+613|Satellite telecommunications activities|Group
+619|Other telecommunications activities|Group
+620|Computer programming, consultancy and related activities|Group
+631|Data processing, hosting and related activities; web portals|Group
+639|Other information service activities|Group
+641|Monetary intermediation|Group
+642|Activities of holding companies|Group
+643|Trusts, funds and similar financial entities|Group
+649|Other financial service activities, except insurance and pension funding activities|Group
+651|Insurance|Group
+652|Reinsurance|Group
+653|Pension funding|Group
+661|Activities auxiliary to financial service activities, except insurance and pension funding|Group
+662|Activities auxiliary to insurance and pension funding|Group
+663|Fund management activities|Group
+681|Real estate activities with own or leased property|Group
+682|Real estate activities on a fee or contract basis|Group
+691|Legal activities|Group
+692|Accounting, bookkeeping and auditing activities; tax consultancy|Group
+701|Activities of head offices|Group
+702|Management consultancy activities|Group
+711|Architectural and engineering activities and related technical consultancy|Group
+712|Technical testing and analysis|Group
+721|Research and experimental development on natural sciences and engineering|Group
+722|Research and experimental development on social sciences and humanities|Group
+731|Advertising|Group
+732|Market research and public opinion polling|Group
+741|Specialized design activities|Group
+742|Photographic activities|Group
+749|Other professional, scientific and technical activities n.e.c.|Group
+750|Veterinary activities|Group
+771|Renting and leasing of motor vehicles|Group
+772|Renting and leasing of personal and household goods|Group
+773|Renting and leasing of other machinery, equipment and tangible goods|Group
+774|Leasing of intellectual property and similar products, except copyrighted works|Group
+781|Activities of employment placement agencies|Group
+782|Temporary employment agency activities|Group
+783|Other human resources provision|Group
+7911|Travel agency activities|Class
+7912|Tour operator activities|Class
+799|Other reservation service and related activities|Group
+801|Private security activities|Group
+802|Security systems service activities|Group
+803|Investigation activities|Group
+811|Combined facilities support activities|Group
+812|Cleaning activities|Group
+813|Landscape care and maintenance service activities|Group
+821|Office administrative and support activities|Group
+822|Activities of call centres|Group
+823|Organization of conventions and trade shows|Group
+829|Business support service activities n.e.c.|Group
+841|Administration of the State and the economic and social policy of the community|Group
+842|Provision of services to the community as a whole|Group
+843|Compulsory social security activities|Group
+851|Pre-primary and primary education|Group
+852|Secondary education|Group
+853|Higher education|Group
+854|Other education|Group
+855|Educational support activities|Group
+861|Hospital activities|Group
+862|Medical and dental practice activities|Group
+869|Other human health activities|Group
+871|Residential nursing care facilities|Group
+872|Residential care activities for mental retardation, mental health and substance abuse|Group
+873|Residential care activities for the elderly and disabled|Group
+879|Other residential care activities|Group
+881|Social work activities without accommodation for the elderly and disabled|Group
+889|Other social work activities without accommodation|Group
+900|Creative, arts and entertainment activities|Group
+910|Libraries, archives, museums and other cultural activities|Group
+920|Gambling and betting activities|Group
+931|Sports activities|Group
+932|Other amusement and recreation activities|Group
+941|Activities of business, employers and professional membership organizations|Group
+942|Activities of trade unions|Group
+949|Activities of other membership organizations|Group
+951|Repair of computers and communication equipment|Group
+952|Repair of personal and household goods|Group
+960|Other personal service activities|Group
+970|Activities of households as employers of domestic personnel|Group
+981|Undifferentiated goods-producing activities of private households for own use|Group
+982|Undifferentiated service-producing activities of private households for own use|Group
+990|Activities of extraterritorial organizations and bodies|Group
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 2 — SECTOR LABELS TO CODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[
+  {
+    "sector_label": "Residential",
+    "representative_description": "Property Investment"
+  }
+]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 3 — INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+For each sector label, produce one JSON object with these exact fields:
+
+  sector_label          Copy the sector_label value exactly as given — used for matching.
+
+  suggested_isic_code   Your recommended ISIC code. Must exist in the reference list above.
+                        Always provide a code even if confidence is Low.
+
+  suggested_isic_label  The description for that code from the reference list.
+
+  confidence            Exactly one of: High | Medium | Low
+                          High   — clear, unambiguous match
+                          Medium — reasonable match but some uncertainty
+                          Low    — best available match but significant uncertainty
+
+  reasoning             2–3 sentences explaining your recommendation and any key
+                        distinctions made (e.g. property management vs construction,
+                        retail vs manufacturing). Reference the representative_description
+                        where it informed your decision.
+
+  alternative_code      Second-best ISIC code if genuinely close. Empty string if none.
+
+  alternative_label     Description for the alternative. Empty string if none.
+
+CODING RULES:
+  • Property management / real estate (ISIC 68) vs construction (ISIC 41–43):
+    "manages / leases / holds property" = 68; "builds / develops" = 41–43.
+  • Retailers (ISIC 47) vs manufacturers (ISIC 10–33): "sells" ≠ "produces".
+    Check whether the sector makes or sells.
+  • Office / professional services are typically ISIC 69–74 depending on activity.
+  • Residential property (letting/management) = ISIC 6820.
+  • Gardens, parks, landscape maintenance = ISIC 8130.
+  • Agriculture sub-sectors: use the most granular code available.
+    Do not default to broad codes when a class-level code exists.
+  • Always prefer the most specific (Class-level) ISIC code present in the reference list.
+  • If the reference list does not contain a close match, pick the most relevant
+    Group-level code and set confidence to Low.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PART 4 — REQUIRED OUTPUT FORMAT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Return ONLY a JSON array — one object per sector label, in the same order as the input.
+No markdown formatting. No explanation or commentary outside the JSON array.
+Do not wrap the array in ```json``` code fences.
+
+Illustrative example (do not copy these values — they are fictional):
+[
+  {
+    "sector_label": "Palm Oil Cultivation",
+    "suggested_isic_code": "0126",
+    "suggested_isic_label": "Growing of oleaginous fruits",
+    "confidence": "High",
+    "reasoning": "The sector label and representative description clearly indicate palm oil cultivation. ISIC 0126 (Growing of oleaginous fruits) is the correct and most granular code for this activity in the ENCORE reference list.",
+    "alternative_code": "",
+    "alternative_label": ""
+  },
+  {
+    "sector_label": "Commercial Development",
+    "suggested_isic_code": "4100",
+    "suggested_isic_label": "Construction of buildings",
+    "confidence": "Medium",
+    "reasoning": "The description mentions active construction of commercial buildings. ISIC 4100 is the best fit. Medium confidence because the label could also cover property holding or management activities (ISIC 6810), but the description emphasises construction.",
+    "alternative_code": "6810",
+    "alternative_label": "Real estate activities with own or leased property"
+  },
+  {
+    "sector_label": "Logistics",
+    "suggested_isic_code": "4923",
+    "suggested_isic_label": "Freight transport by road",
+    "confidence": "Low",
+    "reasoning": "The description mentions road freight as the primary activity, but the label is broad and could encompass rail, warehousing, or freight forwarding. Low confidence — the analyst should confirm whether road freight is truly the dominant activity.",
+    "alternative_code": "5210",
+    "alternative_label": "Warehousing and storage"
+  }
+]

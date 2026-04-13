@@ -1,0 +1,4 @@
+Entity Name,Type,Description of Activity,Industry/Sector Label,Country,Existing ISIC Code,Latitude,Longitude,Supply Chain Tier,Supply Chain Control,Financial Exposure,Currency,Notes
+Example Supplier Co.,Supplier,Replace this row with your own data. Describe what the entity does — its main products or services and how it operates.,Agriculture,United Kingdom,,,,,,,,
+Example Investee Ltd.,Investee,Replace this row with your own data.,Financial services,United States,,,,,,500000,USD,
+Example Site A,Physical Asset,Replace this row with your own data. For physical assets describe the activity at that location.,Mining,Brazil,,-15.77,-47.93,,,,,

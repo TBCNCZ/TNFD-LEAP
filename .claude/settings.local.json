@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ':*)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('utils/claude_client.py'\\).read\\(\\)\\); print\\('OK'\\)\")",
+      "Bash(cmd.exe /c \"rename \\\\\"c:\\\\Users\\\\NicholasChengZhang\\\\OneDrive - The Biodiversity Consultancy\\\\Documents\\\\Claude\\\\TNFD LEAP\\\\data\\\\input\\\\portfolio.csv\\\\\" portfolio_template.csv\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('modules/01_encore/run.py', encoding='utf-8'\\).read\\(\\)\\); print\\('OK'\\)\")",
+      "Bash(pip install:*)",
+      "Bash(python modules/01_encore/run.py)",
+      "Bash(python -X utf8 modules/01_encore/run.py)",
+      "Bash(python -X utf8 -c ':*)",
+      "Bash(cp \"c:/Users/NicholasChengZhang/OneDrive - The Biodiversity Consultancy/Documents/Claude/TNFD LEAP/data/reference/ENCORE results template.xlsx\" /tmp/encore_template.xlsx)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\NicholasChengZhang"
+    ]
+  }
+}

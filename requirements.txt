@@ -1,0 +1,27 @@
+# Nature Risk Assessment Pipeline — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core ─────────────────────────────────────────────────────────────────────
+pandas>=2.0.0              # Portfolio CSV loading and data manipulation
+openpyxl>=3.1.0            # Excel file creation and styling
+python-dotenv>=1.0.0       # .env file loading
+python-pptx>=0.6.23        # PowerPoint output (Module 08)
+
+# ── API MODE PLACEHOLDER ──────────────────────────────────────────────────────
+# If programmatic Claude API calls are added back, uncomment whichever applies:
+#
+# anthropic>=0.40.0         # Anthropic API (direct) or Vertex AI routing
+# boto3>=1.34.0             # AWS Bedrock routing
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Geospatial (Modules 03 & 04) ─────────────────────────────────────────────
+# NOTE: Confirm exact libraries once IBAT/WDPA data pathway is decided.
+# Uncomment whichever applies:
+#
+# Static WDPA/KBA pathway:
+# geopandas>=0.14.0        # Spatial data handling
+# shapely>=2.0.0           # Geometry operations
+# pyproj>=3.6.0            # Coordinate reference system transforms
+#
+# IBAT API pathway:
+# requests>=2.31.0         # HTTP requests to IBAT API
