@@ -280,6 +280,36 @@ def _review_has_analyst_edits(review_path: Path) -> bool:
     except Exception:
         return False
 
+def _validate_and_normalize_isic(raw_code: str, dep_df: pd.DataFrame) -> tuple[str, bool]:
+    """
+    Validate and normalize an ISIC code against ENCORE reference data.
+    
+    Returns (normalized_code, is_valid) where normalized_code is the code as it
+    appears in the ENCORE data, or empty string if invalid.
+    
+    Handles three input formats:
+      - ENCORE unique code: "N_81_813_8130" → validates to "8130"
+      - Short ENCORE code: "A_3_32" → validates to "032"
+      - Plain ISIC code: "0141" → validates as-is
+    """
+    if not raw_code or not str(raw_code).strip():
+        return "", False
+    
+    # Parse the code (handles ENCORE unique codes and plain ISIC codes)
+    parsed_code = parse_encore_code(raw_code)
+    if not parsed_code:
+        return "", False
+    
+    # Try to find the code in ENCORE data
+    match_row = match_isic(parsed_code, dep_df)
+    if match_row is None:
+        # Code not found even with prefix fallback
+        return "", False
+    
+    # Return the code as it appears in ENCORE (normalized)
+    normalized = str(match_row.get('_isic_code', '')).strip()
+    return normalized, True
+
 
 def _build_sector_table(
     df: pd.DataFrame, dep_df: pd.DataFrame
@@ -329,18 +359,31 @@ def _build_sector_table(
             code   = _CONSTRUCTION_ISIC
             reason = _CONSTRUCTION_REASONING
         else:
-            parsed_code = parse_encore_code(existing_raw) if existing_raw else ""
-            if parsed_code:
-                meta   = get_isic_metadata(parsed_code, dep_df)
-                source = "Existing Code"
-                conf   = "Auto"
-                code   = meta["isic_code"] or parsed_code
-                reason = ""
+    # ──── UPDATED: Validate existing code against ENCORE reference ────
+            if existing_raw:
+                norm_code, is_valid = _validate_and_normalize_isic(existing_raw, dep_df)
+                if is_valid:
+                    # Code found and validated in ENCORE
+                    meta   = get_isic_metadata(norm_code, dep_df)
+                    source = "Existing Code"
+                    conf   = "Auto"
+                    code   = norm_code
+                    reason = ""
+                else:
+                    # Code provided but NOT found in ENCORE — error condition
+                    meta   = {k: "" for k in
+                            ("isic_code","isic_section","isic_division",
+                            "isic_group","isic_class_desc","isic_level")}
+                    source = "No Code / Error"
+                    conf   = ""
+                    code   = ""
+                    reason = f"Existing code '{existing_raw}' does not match any ENCORE ISIC code. Manual review required."
             else:
+                # No existing code — needs Claude suggestion
                 meta   = {k: "" for k in
-                          ("isic_code","isic_section","isic_division",
-                           "isic_group","isic_class_desc","isic_level")}
-                source = "Claude Suggestion" if not existing_raw else "No Code / Error"
+                        ("isic_code","isic_section","isic_division",
+                        "isic_group","isic_class_desc","isic_level")}
+                source = "Claude Suggestion"
                 conf   = ""
                 code   = ""
                 reason = ""
